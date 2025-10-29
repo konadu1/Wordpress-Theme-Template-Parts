@@ -1,0 +1,251 @@
+/**
+ * Custom styles to immediately follow Tailwind’s `components` layer
+ *
+ * “Add more opinionated, complex classes like buttons, form controls, alerts,
+ * etc; the sort of pre-built components you often see in other frameworks that
+ * you might need to override with utility classes.”
+ *
+ * — from https://tailwindcss.com/docs/plugins#adding-components
+ */
+
+/**
+ * Post title styles
+ *
+ * These will be applied to all headings with a `page-title` or `entry-title`
+ * class on the frontend and to the post title in the block editor.
+ *
+ * The supplied styles are meant to match the default `h1` classes from
+ * Tailwind Typography.
+ */
+.page-title,
+.entry-title {
+	@apply max-w-content mx-auto mb-6 text-3xl font-extrabold text-neutral-900;
+}
+
+/**
+ * Layout styles for centered content areas
+ *
+ * If you are controlling the width of your content area with styles applied
+ * to its container, you can delete the following styles whose selectors begin
+ * with `.page-content >` and `.entry-content >`. For more details, please see
+ * the following:
+ *
+ * https://make.wordpress.org/core/2021/06/29/on-layout-and-content-width-in-wordpress-5-8/
+ */
+.page-content > *,
+.entry-content > * {
+	/* Content width from the `theme.json` file */
+	@apply max-w-content mx-auto;
+}
+
+.entry-content > .alignwide {
+	/* Wide width from the `theme.json` file */
+	@apply max-w-wide;
+}
+
+.entry-content > .alignfull {
+	@apply max-w-none;
+}
+
+.entry-content > .alignleft {
+	@apply float-left mr-8;
+}
+
+.entry-content > .alignright {
+	@apply float-right ml-8;
+}
+
+/* hides mobile menue in the overflow */
+@media (max-width: 1023px) {
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: static;
+  }
+}
+
+
+.hamburger {
+	cursor: pointer;
+	width: 24px;
+	height: 24px;
+	transition: all 0.25s;
+	position: relative;
+  }
+  
+  .hamburger-top,
+  .hamburger-middle,
+  .hamburger-bottom {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 24px;
+	height: 2px;
+	background: #000;
+	transform: rotate(0);
+	transition: all 0.5s;
+  }
+  
+  .hamburger-middle {
+	transform: translateY(7px);
+  }
+  
+  .hamburger-bottom {
+	transform: translateY(14px);
+  }
+  
+  .open {
+	transform: rotate(90deg);
+	transform: translateY(0px);
+  }
+  
+  .open .hamburger-top {
+	transform: rotate(45deg) translateY(6px) translate(6px);
+  }
+  
+  .open .hamburger-middle {
+	display: none;
+  }
+  
+  .open .hamburger-bottom {
+	transform: rotate(-45deg) translateY(6px) translate(-6px);
+  }
+
+  
+/* ========================================================= */
+/* Custom styles for Hero Section 1's ALL curved image corners */
+/* Using transform/box-shadow logic */
+/* ========================================================= */
+
+/* Define CSS variables for consistency and easy adjustment */
+.image-wrapper {
+    --curve-radius: 1.5rem; /* This value aligns with Tailwind's rounded-3xl (24px) */
+    --bg-color: #ffffff; /* This should match Tailwind's bg-gray-50 from your body tag */
+    position: relative;
+    overflow: hidden; /* Essential for the cut-out effect to work */
+}
+
+/* Styles for the Top Left Overlapping Element (Social Proof Avatars) */
+/* This element (.social-proof-avatars) needs inverse curves on its TOP-LEFT and BOTTOM-RIGHT corners,
+   using the provided transform logic. */
+
+/* INVERSE CURVE: TOP-LEFT Corner of .social-proof-avatars */
+.social-proof-avatars::before {
+    content: '';
+    position: absolute;
+    bottom: 0; /* Position for pseudo-element to be moved from */
+    left: 0;   /* Position for pseudo-element to be moved from */
+    width: calc(2 * var(--curve-radius)); /* Circle diameter is twice the radius */
+    height: calc(2 * var(--curve-radius));
+    border-radius: 50%; /* Make it a perfect circle */
+    background-color: transparent; /* The circle itself is invisible */
+    transform: translateY(100%); /* Moves the pseudo-element entirely BELOW its parent */
+    box-shadow: calc(-1 * var(--curve-radius)) calc(-1 * var(--curve-radius)) 0 0 var(--bg-color); /* Shadow appears ABOVE and LEFT of pseudo-element's new position, cutting top-left of parent */
+    z-index: 10; /* Ensure it layers correctly, if needed */
+}
+
+/* INVERSE CURVE: BOTTOM-RIGHT Corner of .social-proof-avatars */
+.social-proof-avatars::after {
+    content: '';
+    position: absolute;
+    right: 0;  /* Position for pseudo-element to be moved from */
+    top: 0;    /* Position for pseudo-element to be moved from */
+    width: calc(2 * var(--curve-radius));
+    height: calc(2 * var(--curve-radius));
+    border-radius: 50%;
+    background-color: transparent;
+    transform: translateX(100%); /* Moves the pseudo-element entirely RIGHT of its parent */
+    box-shadow: calc(-1 * var(--curve-radius)) calc(-1 * var(--curve-radius)) 0 0 var(--bg-color); /* Shadow appears ABOVE and LEFT of pseudo-element's new position, cutting bottom-right of parent */
+    z-index: 10;
+}
+
+
+/* Styles for the Bottom Right Overlapping Element (Customer Reviews Text) */
+/* This element (.social-proof-text) needs inverse curves on its TOP-RIGHT and BOTTOM-LEFT corners,
+   using the provided transform logic. */
+
+/* INVERSE CURVE: TOP-RIGHT Corner of .social-proof-text */
+.social-proof-text::before {
+    content: '';
+    position: absolute;
+    bottom: 0; /* Position for pseudo-element to be moved from */
+    left: 0;   /* Position for pseudo-element to be moved from */
+    width: calc(2 * var(--curve-radius));
+    height: calc(2 * var(--curve-radius));
+    border-radius: 50%;
+    background-color: transparent;
+    transform: translateX(-100%); /* Moves the pseudo-element entirely LEFT of its parent */
+    box-shadow: calc(1 * var(--curve-radius)) calc(1 * var(--curve-radius)) 0 0 var(--bg-color); /* Shadow appears BELOW and RIGHT of pseudo-element's new position, cutting top-right of parent */
+    z-index: 10;
+}
+
+/* INVERSE CURVE: BOTTOM-LEFT Corner of .social-proof-text */
+.social-proof-text::after {
+    content: '';
+    position: absolute;
+    right: 0; /* Position for pseudo-element to be moved from */
+    top: 0;   /* Position for pseudo-element to be moved from */
+    width: calc(2 * var(--curve-radius));
+    height: calc(2 * var(--curve-radius));
+    border-radius: 50%;
+    background-color: transparent;
+    transform: translateY(-100%); /* Moves the pseudo-element entirely ABOVE its parent */
+    box-shadow: calc(1 * var(--curve-radius)) calc(1 * var(--curve-radius)) 0 0 var(--bg-color); /* Shadow appears BELOW and RIGHT of pseudo-element's new position, cutting bottom-left of parent */
+    z-index: 10;
+}
+
+
+
+/* Hero Slider pagination bullet */
+ .swiper-pagination-bullet-active {
+  background-color: white !important; /* Makes the active bullet solid white */
+  border-color: white !important;     /* Makes the border white as well */
+  box-shadow: none !important;
+}
+
+
+
+/* 
+*Logo image scroll for a hero section
+*/
+
+/* Mask Fade for for both sides of the logo container*/
+.mask-fade-sides {
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+/* 1. Make the flex row wide enough to hold two identical sets */
+.logo-scroll-container {
+  display: flex;
+  min-width: max-content;
+}
+
+/* 2. Prevent flexbox from shrinking the track */
+.animate-scroll-logos {
+  animation: scroll-logos 30s linear infinite;
+  flex-shrink: 0;
+}
+
+/* 3. Keyframes that travel exactly half the track width */
+@keyframes scroll-logos {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Pause on hover */
+.logo-scroll-container:hover .animate-scroll-logos {
+  animation-play-state: paused;
+}
