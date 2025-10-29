@@ -7,7 +7,7 @@
 get_header();
 ?>
 
-<?php get_template_part( 'template-parts/how-it-works-sections/how-it-works-section-1' ); ?> 
+<?php get_template_part( 'template-parts/how-it-works-sections/how-it-works-section-2' ); ?> 
 
 <?php
 // Load the footer.php file
